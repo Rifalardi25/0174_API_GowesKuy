@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Pastikan header Authorization diteruskan ke PHP
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Arahkan semua request yang bukan file/folder nyata ke index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
