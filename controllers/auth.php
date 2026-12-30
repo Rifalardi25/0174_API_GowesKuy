@@ -14,8 +14,12 @@ function handleRegister(): void
         sendError('NIM, nama lengkap, dan kata sandi wajib diisi.', 400);
     }
 
+    if (!preg_match('/^[0-9]+\z/', $nim)) {
+        sendError('NIM mahasiswa hanya boleh berisi angka.', 400);
+    }
+
     if (strlen($nim) < 5) {
-        sendError('NIM minimal terdiri dari 5 karakter.', 400);
+        sendError('NIM minimal terdiri dari 5 digit angka.', 400);
     }
 
     if (strlen($kataSandi) < 6) {
